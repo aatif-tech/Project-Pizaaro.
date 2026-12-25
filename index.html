@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIZZARO | Premium Italian Pizza, Delivered</title>
+<meta name="description" content="Freshly baked, perfectly topped pizza from PIZZARO.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><span>🍕</span></div>
+
+<header id="header">
+  <nav class="wrap nav">
+    <a href="#home" class="logo">PIZZARO 🍕</a>
+    <ul id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#offers">Special Offers</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <button id="cartBtn" aria-label="Open cart">🛒 <b id="count">0</b></button>
+      <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>LIFE IS BETTER WITH PIZZA.</h1>
+      <p>Freshly baked. Perfectly topped. Delivered with love.</p>
+      <div class="actions">
+        <a href="#menu" class="btn red">ORDER NOW</a>
+        <a href="#menu" class="btn line">EXPLORE MENU</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="plate photo">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Wood-fired pizza with melted cheese">
+      </div>
+      <div class="badge"><strong>20% OFF</strong>YOUR FIRST ORDER</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section cream">
+  <div class="wrap">
+    <h2>Popular pizzas</h2>
+    <p class="lead">Hand-stretched dough, baked to order.</p>
+    <div id="products" class="grid cards"></div>
+  </div>
+</section>
+
+<section id="offers" class="section">
+  <div class="wrap">
+    <h2>Special offers</h2>
+    <div class="offers">
+      <article class="offer bogo reveal"><h3>Buy 1 Get 1 Free</h3><p>Every Tuesday on medium pizzas.</p><a class="btn dark wa" data-msg="I want the Buy 1 Get 1 Free offer">Claim offer</a></article>
+      <article class="offer family reveal"><h3>Family Pizza Combo</h3><p>2 large pizzas, garlic bread and drinks for ₹899.</p><a class="btn dark wa" data-msg="I want the Family Pizza Combo">Order combo</a></article>
+      <article class="offer weekend reveal"><h3>Weekend Special Deal</h3><p>Saturday and Sunday: free dessert above ₹599.</p><a class="btn red wa" data-msg="I want the Weekend Special Deal">Get the deal</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section red-band">
+  <div class="wrap">
+    <h2>Why choose us?</h2>
+    <div class="grid four">
+      <div class="reveal"><span>🍅</span><h3>Fresh Ingredients</h3><p>Vegetables cut daily and dough made in-house.</p></div>
+      <div class="reveal"><span>🇮🇹</span><h3>Authentic Italian Taste</h3><p>Slow-proved crust and a simple tomato sauce.</p></div>
+      <div class="reveal"><span>🛵</span><h3>Fast Delivery</h3><p>Hot at your door, usually in 30 to 40 minutes.</p></div>
+      <div class="reveal"><span>❤️</span><h3>Made with Love</h3><p>Each pizza is topped by hand, never rushed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section cream">
+  <div class="wrap about">
+    <div class="photo arch reveal">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Margherita pizza with fresh basil" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h2>Our story</h2>
+      <p>PIZZARO began with one stubborn idea: a great pizza needs very little, as long as every part of it is good.</p>
+      <p>We let our dough rest for 24 hours, crush ripe tomatoes for the sauce and top each base with fresh mozzarella and produce.</p>
+      <p>That is our promise. If your pizza isn’t right, tell us and we’ll make it right.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="section">
+  <div class="wrap grid four">
+    <div><a href="#home" class="logo">PIZZARO 🍕</a>
+      <div class="social">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+      </div>
+    </div>
+    <div><h3>Contact</h3><p>[Gholai nagar kalwa east]<br>[thane, 400605]</p><p><a href="tel:+91 8424904115">+91 8424904115 </a><br><a href="mailto:hello@pizzaro.com">hello@pizzaro.com</a></p></div>
+    <div><h3>Opening hours</h3><p>Monday to Friday: 11 am – 11 pm<br>Saturday and Sunday: 11 am – 12 am</p></div>
+    <div><h3>Newsletter</h3>
+      <form id="news"><input type="email" required placeholder="Your email" aria-label="Your email"><button class="btn red">Subscribe</button></form>
+      <p id="newsMsg" role="status"></p>
+    </div>
+  </div>
+  <p class="copy">© <span id="year"></span> PIZZARO. All rights reserved.</p>
+</footer>
+
+<div id="overlay"></div>
+<aside id="cart" aria-label="Shopping cart">
+  <div class="cart-head"><h3>Your order</h3><button id="close" aria-label="Close cart">✕</button></div>
+  <div id="items"></div>
+  <div class="totals">
+    <p>Subtotal <span id="subtotal"></span></p>
+    <p>Delivery <span id="delivery"></span></p>
+    <p class="total">Total <span id="total"></span></p>
+    <small>Free delivery on orders of ₹499 or more.</small>
+    <input id="cname" name="cname" placeholder="Your name">
+    <input id="cphone" name="cphone" type="tel" placeholder="Phone number" maxlength="10">
+    <button id="checkout" class="btn red">Place Order</button>
+  </div>
+</aside>
+
+<div id="toast" role="status"></div>
+<a class="float wa" data-msg="Hi PIZZARO!" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="30" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/></svg></a>
+<button id="top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+    
+</body>
+</html>

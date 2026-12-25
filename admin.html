@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PIZZARO Admin</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0c0a09;color:#f8efdc;padding:24px}
+main{max-width:700px;margin:auto}
+h1{color:#ffc43d}
+input,select,button{font:inherit;padding:12px;border-radius:10px;border:0;width:100%;box-sizing:border-box;margin-top:10px}
+button{background:#c92a1d;color:#fff;font-weight:700;cursor:pointer}
+article{background:#f8efdc;color:#0c0a09;border-radius:14px;padding:16px;margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>PIZZARO Admin 🍕</h1>
+  <form id="login">
+    <input id="email" type="email" placeholder="Admin email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button>Log in</button>
+  </form>
+  <section id="panel" hidden>
+    <button id="refresh">Refresh orders</button>
+    <button id="logout">Log out</button>
+    <div id="list"></div>
+  </section>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+const DB_URL = 'https://kreqphwwumerweigvqzc.supabase.co';
+const DB_KEY = 'sb_publishable_9X5gQE50x5G2mRPamXhViQ_Tvr3reYs';
+let token = '';
+const $ = id => document.getElementById(id);
+
+async function api(path, options = {}) {
+  const headers = { apikey: DB_KEY, 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(DB_URL + path, { ...options, headers });
+  if (!res.ok) throw new Error(await res.text());
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function load() {
+  try {
+    const orders = await api('/rest/v1/orders?select=*&order=created_at.desc&limit=100');
+    $('msg').textContent = orders.length ? '' : 'No orders to show.';
+    $('list').replaceChildren(...orders.map(o => {
+      const card = document.createElement('article');
+      // textContent keeps customer input from running as code
+      card.textContent = `#${o.id}  ${new Date(o.created_at).toLocaleString('en-IN')}
+${o.name}, ${o.phone}
+${o.address || 'No address'}
+${o.items.map(i => i.qty + ' × ' + i.item).join('\n')}
+Total: ₹${o.total}`;
+      const select = document.createElement('select');
+      ['New', 'Preparing', 'Out for delivery', 'Delivered', 'Cancelled']
+        .forEach(s => select.add(new Option(s)));
+      select.value = o.status;
+      select.onchange = () => api('/rest/v1/orders?id=eq.' + o.id,
+        { method: 'PATCH', body: JSON.stringify({ status: select.value }) })
+        .then(() => $('msg').textContent = 'Status updated.')
+        .catch(() => $('msg').textContent = 'Could not update. Log in again.');
+      card.append(select);
+      return card;
+    }));
+  } catch (e) {
+    console.error(e);
+    $('msg').textContent = 'Could not load orders. Log in again.';
+  }
+}
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const data = await api('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: JSON.stringify({ email: $('email').value, password: $('password').value })
+    });
+    token = data.access_token;
+    $('login').hidden = true;
+    $('panel').hidden = false;
+    load();
+  } catch (err) {
+    console.error(err);
+    $('msg').textContent = 'Login failed. Check the email, password and key.';
+  }
+};
+$('refresh').onclick = load;
+$('logout').onclick = () => location.reload();
+</script>
+</body>
+</html>
